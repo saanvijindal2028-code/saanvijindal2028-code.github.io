@@ -500,7 +500,10 @@ book.addEventListener('mouseleave',function(){tip.classList.remove('on')});
 book.addEventListener('mousemove',function(e){var f=e.target.closest('.face');book.querySelectorAll('.hc').forEach(function(x){if(x!==f)x.classList.remove('hc')});
  if(!f||f.classList.contains('cover')||doodle)return;var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,fr=f.classList.contains('front');f.classList.toggle('hc',y>.82&&(fr?x>.8:x<.2))});
 book.addEventListener('mouseleave',function(){book.querySelectorAll('.hc').forEach(function(x){x.classList.remove('hc')});book.style.transform=''});
-book.addEventListener('click',function(e){if(doodle||e.target.closest('a,button,.cover'))return;var f=e.target.closest('.face');if(!f||!f.classList.contains('hc'))return;(f.classList.contains('front')?next:prev).click()});
+var mtmoved=false,mtx=0,mty=0;
+addEventListener('touchstart',function(e){var t=e.touches[0];mtx=t.clientX;mty=t.clientY;mtmoved=false;},{passive:true});
+addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs(t.clientX-mtx)>10||Math.abs(t.clientY-mty)>10)mtmoved=true;},{passive:true});
+book.addEventListener('click',function(e){if(doodle||e.target.closest('a,button'))return;var f=e.target.closest('.face');if(mob()){if(!f||!f.classList.contains('on')||mtmoved)return;if(e.target.closest('.kn,.box,.card,.file,.stk,.pol,.polp,.pol2,.dvo,.dvh,.dvz'))return;var r=f.getBoundingClientRect();mTurn(e.clientX>r.left+r.width*0.45?1:-1);return}if(e.target.closest('.cover'))return;if(!f||!f.classList.contains('hc'))return;(f.classList.contains('front')?next:prev).click()});
 stage.addEventListener('mousemove',function(e){if(mob()||doodle)return;var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;book.style.transform='rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg)'});
 /* count up */
 function count(el){if(!el)return;clearInterval(el._iv);var t=el._t||(el._t=el.textContent),m=t.match(/\d+/);if(!m)return;var n=+m[0],k=0,S=64;el.textContent=t.replace(m[0],0);
